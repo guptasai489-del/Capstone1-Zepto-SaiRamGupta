@@ -66,3 +66,64 @@ Diyas & Decor              3 SKU015  Torana Door Hanging    1,617.23   INR 363,8
        Sweets              1 SKU005     Rasgulla Tin 1kg    2,344.56 INR 1,582,578.83             27.90%
        Sweets              2 SKU004 Motichoor Ladoo 500g    2,830.27 INR 1,273,620.09             22.46%
        Sweets              3 SKU002      Soan Papdi 500g    1,520.09 INR 1,254,076.05             22.11%
+
+```
+
+---
+
+## Part C — Backtest and Accuracy Bounds
+
+### C1: Backtest Execution
+* Ran `backtest.py` across historical origins **`94, 113, 134`** using `make_forecast` (strictly using data up to each origin) and attached actual `weekly_units`, no-uplift baseline forecasts, and `ape` for both.
+* Saved **`outputs/backtest.csv`** (**360 rows** = 3 origins × 30 SKUs × 4 weeks; `0` missing actuals).
+
+---
+
+### C2: Accuracy Tables (MAPE %)
+
+**Overall MAPE**
+
+| Method | MAPE (%) |
+| :--- | ---: |
+| **Festive-Uplift Model** | 8.81% |
+| **No-Uplift Baseline** | 16.22% |
+
+*The festive-uplift model nearly halves the overall forecast error compared with the no-uplift baseline (8.81% vs 16.22%).*
+
+**Festive vs Non-Festive MAPE**
+
+| Week Type | Rows | Model MAPE (%) | No-Uplift MAPE (%) |
+| :--- | ---: | ---: | ---: |
+| **Non-festive** | 210 | 7.69% | 7.69% |
+| **Festive** | 150 | 10.39% | 28.17% |
+
+*On non-festive weeks both methods are identical (7.69%) because the multiplier is 1.0, while on festive weeks the uplift model cuts error sharply from 28.17% down to 10.39%.*
+
+**MAPE by Category**
+
+| Category | Rows | Model MAPE (%) | No-Uplift MAPE (%) |
+| :--- | ---: | ---: | ---: |
+| **Sweets** | 60 | 7.92% | 22.10% |
+| **Beverages** | 60 | 7.93% | 11.05% |
+| **Staples** | 60 | 8.17% | 9.21% |
+| **Snacks** | 60 | 8.70% | 16.27% |
+| **Diyas & Decor** | 60 | 10.07% | 20.11% |
+| **Dry Fruits** | 60 | 10.10% | 18.59% |
+
+*The model outperforms the no-uplift baseline in every category, with the largest error reductions in high-uplift festive categories like Sweets, Diyas & Decor, and Dry Fruits.*
+
+---
+
+### C3: Accuracy Band (`e = (actual − forecast) ÷ forecast`)
+
+| Metric | Value | Benchmark / Note |
+| :--- | ---: | :--- |
+| **Mean relative error (`μ`)** | `0.0192` | Slight under-forecasting bias (~1.92%) |
+| **Std dev (`s`)** | `0.1115` | Spread of relative error across 360 rows |
+| **Lower bound factor (`1 + μ − 1.96s`)** | `0.8007` | Applied as `lower_units` |
+| **Upper bound factor (`1 + μ + 1.96s`)** | `1.2377` | Applied as `upper_units` |
+| **Within `μ ± 1s`** | `66.94%` | Empirical rule: ~68% |
+| **Within `μ ± 2s`** | `96.94%` | Empirical rule: ~95% |
+| **Backtest actuals inside band** | `96.67%` | Target: ~95% |
+
+*Verdict: The relative errors closely follow the empirical rule (66.94% within ±1s and 96.94% within ±2s), and 96.67% of backtest actuals fall inside the band, making `lower_units` and `upper_units` well-calibrated planning bounds for `outputs/forecast_next4w.csv`.*
