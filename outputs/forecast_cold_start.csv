@@ -1,0 +1,13 @@
+sku_id,sku_name,category,week_no,week_start,festival_label,baseline_units,multiplier,forecast_units,lower_units,upper_units,price_inr,forecast_value_inr
+SKU031,Dark Chocolate Gift Box,Sweets,145,2025-10-06,,362.5,1.0,362.5,235.63,489.38,625,226565.1
+SKU031,Dark Chocolate Gift Box,Sweets,146,2025-10-13,Diwali run-up,362.5,1.6353,592.8,385.32,800.28,625,370497.7
+SKU031,Dark Chocolate Gift Box,Sweets,147,2025-10-20,Diwali,362.5,2.4461,886.71,576.36,1197.06,625,554192.79
+SKU031,Dark Chocolate Gift Box,Sweets,148,2025-10-27,Post-Diwali,362.5,0.7095,257.19,167.17,347.21,625,160743.81
+SKU032,Sugar-Free Mithai Box,Sweets,145,2025-10-06,,362.5,1.0,362.5,235.63,489.38,480,174002.0
+SKU032,Sugar-Free Mithai Box,Sweets,146,2025-10-13,Diwali run-up,362.5,1.6353,592.8,385.32,800.28,480,284542.24
+SKU032,Sugar-Free Mithai Box,Sweets,147,2025-10-20,Diwali,362.5,2.4461,886.71,576.36,1197.06,480,425620.06
+SKU032,Sugar-Free Mithai Box,Sweets,148,2025-10-27,Post-Diwali,362.5,0.7095,257.19,167.17,347.21,480,123451.25
+SKU033,Eco Clay Diya Set,Diyas & Decor,145,2025-10-06,,223.48,1.0,223.48,145.26,301.7,185,41344.42
+SKU033,Eco Clay Diya Set,Diyas & Decor,146,2025-10-13,Diwali run-up,223.48,2.3675,529.1,343.91,714.28,185,97882.85
+SKU033,Eco Clay Diya Set,Diyas & Decor,147,2025-10-20,Diwali,223.48,3.3498,748.63,486.61,1010.65,185,138496.72
+SKU033,Eco Clay Diya Set,Diyas & Decor,148,2025-10-27,Post-Diwali,223.48,0.7396,165.3,107.44,223.15,185,30579.67

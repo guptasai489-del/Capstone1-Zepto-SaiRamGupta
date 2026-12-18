@@ -127,3 +127,19 @@ Diyas & Decor              3 SKU015  Torana Door Hanging    1,617.23   INR 363,8
 | **Backtest actuals inside band** | `96.67%` | Target: ~95% |
 
 *Verdict: The relative errors closely follow the empirical rule (66.94% within ±1s and 96.94% within ±2s), and 96.67% of backtest actuals fall inside the band, making `lower_units` and `upper_units` well-calibrated planning bounds for `outputs/forecast_next4w.csv`.*
+
+
+---
+
+## Model Card (Task E2)
+
+* **Model Name & Purpose:** Festive-Uplift Baseline Forecaster — generates 4-week SKU-level demand forecasts and planning bounds for the Andheri dark store cluster during festive seasons.
+* **Intended Use:** Category stocking and replenishment planning for established SKUs with at least **4 non-festive weeks** of history in the preceding 12-week window (`W-12` to `W-1`).
+* **Out-of-Scope / Cold-Start SKUs:** Excludes newly launched SKUs with fewer than 4 non-festive weeks (`SKU031`, `SKU032`, `SKU033`, launched `2025-09-08`), which are forecast separately in `outputs/forecast_cold_start.csv` using category-average baselines and a wider `±35%` buffer.
+* **Data & Features:** Uses cleaned `weekly_demand.csv` (30,324 cleaned daily rows rolled up to 4,332 weekly rows), `sku_master.csv`, and `calendar.csv`. No future data beyond the forecast `origin` is ever used.
+* **Evaluation Summary (`origins = 94, 113, 134`, 360 rows):**
+  * Overall MAPE: **8.81%** (vs **16.22%** no-uplift baseline)
+  * Festive-week MAPE: **10.39%** (vs **28.17%** no-uplift baseline)
+  * Non-festive MAPE: **7.69%** (identical to baseline)
+  * Accuracy band coverage (`0.8007×` to `1.2377×` forecast): **96.67%** of actuals inside band
+* **Key Limitations:** Assumes historical category-level festive multipliers repeat; does not model competitor promotions, stockouts, price changes, or extreme weather.
